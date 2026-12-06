@@ -59,6 +59,7 @@ int main() {
     init_jumping();
     init_sliding();
     
+    
 
     // for (uint8_t file = FILE_A; file <= FILE_H; file++) {
     //     for (uint8_t rank = RANK_8; rank <= RANK_1; rank++) {

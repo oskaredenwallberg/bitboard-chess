@@ -1,6 +1,8 @@
 #include "core/type.h"
 
 #include "engine/attack/pext.h"
+// #include "engine/attack/magic.h"     // TO BE IMPLEMENTED
+// #include "engine/attack/hyperbola.h" // -//-
 #include "engine/attack/sliding.h"
 
 
