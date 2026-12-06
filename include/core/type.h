@@ -4,10 +4,18 @@
 #include <stdint.h>
 #include <assert.h>
 
+
+#define MAX_MOVES 265
+
 typedef uint64_t Bitboard;
 typedef uint8_t  Square;
 typedef bool     Bit;
 typedef uint16_t Move;
+
+typedef struct {
+    Move moves[MAX_MOVES];
+    uint16_t count;
+} MoveList;
 
 enum { FILE_A, FILE_B, FILE_C, FILE_D, FILE_E, FILE_F, FILE_G, FILE_H };
 enum { RANK_8, RANK_7, RANK_6, RANK_5, RANK_4, RANK_3, RANK_2, RANK_1 };

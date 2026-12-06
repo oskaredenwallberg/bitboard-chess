@@ -55,9 +55,16 @@
 //  5  5  5  5  5  5  5  5
 //  6  5  5  5  5  5  5  6
 
+// TODO
+// 1. Pseudo-legal move generation.  <--
+// 2. Square attack detection and king safety.
+// 3. Move reversal (unmake).
+// 4. Legal move generation.
+// 5. Perft testing and benchmarking.
+
 int main() {
-    init_jumping();
-    init_sliding();
+    // init_jumping();
+    // init_sliding();
     
     
 
