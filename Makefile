@@ -4,7 +4,7 @@ CPPFLAGS = -Iinclude
 
 .DEFAULT_GOAL := all
 
-SRC = $(wildcard src/*.c src/core/*.c src/engine/*.c src/utils/*.c)
+SRC = $(wildcard src/*.c src/core/*.c src/engine/*.c src/engine/attack/*.c src/utils/*.c)
 OBJ = $(SRC:.c=.o)
 DEP = $(OBJ:.o=.d)
 EXEC = chess
