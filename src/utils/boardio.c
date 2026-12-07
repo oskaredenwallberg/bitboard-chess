@@ -178,6 +178,8 @@ Position parse_fen(const char fen[]) {
 static const char ascii[] = "-pnbrqk--PNBRQK";
 
 void print_square(Square square) {
+    assert(square <= NO_SQUARE);
+    
     if (square == NO_SQUARE) {
         putchar('-'); 
         return;
@@ -197,9 +199,9 @@ void print_meta(const Position *position) {
     putchar(' ');
     print_square(position->en_passant);
     putchar(' ');
-    printf("%u", position->half_moves);
+    printf("%hu", position->half_moves);
     putchar(' ');
-    printf("%u", position->full_moves);
+    printf("%hu", position->full_moves);
 }
 
 void print_board(const Position *position) {
