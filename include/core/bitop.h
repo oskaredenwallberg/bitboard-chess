@@ -32,4 +32,10 @@ static inline Bitboard lsb_clr(Bitboard board) {
     return board & (board - 0b1ULL);
 }
 
+static inline Square   lsb_pop(Bitboard *board) {
+    Square square = lsb_idx(*board);
+    *board = lsb_clr(*board);
+    return square;
+}
+
 #endif

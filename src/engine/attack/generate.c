@@ -7,9 +7,9 @@
 Bitboard generate_attack_pawn(Square square, uint8_t color) {
     Bitboard pawn = 0b1ULL << square;
 
-    Bitboard attack = (color == BLACK) 
-        ? (pawn << 9) | (pawn << 7)
-        : (pawn >> 9) | (pawn >> 7);
+    Bitboard attack = (color == WHITE) 
+        ? (pawn >> 9) | (pawn >> 7)
+        : (pawn << 9) | (pawn << 7);
 
     if (file(square) == FILE_A)
         attack &= BOARD_EMPTY_GH;

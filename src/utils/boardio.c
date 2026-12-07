@@ -5,9 +5,11 @@
 #include <stdbool.h>
 
 #include "core/type.h"
+#include "core/mask.h"
 #include "core/move.h"
 #include "core/position.h"
 #include "core/bitop.h"
+#include "engine/movegen.h"
 #include "utils/boardio.h"
 
 
@@ -175,6 +177,31 @@ Position parse_fen(const char fen[]) {
 
 static const char ascii[] = "-pnbrqk--PNBRQK";
 
+void print_square(Square square) {
+    if (square == NO_SQUARE) {
+        putchar('-'); 
+        return;
+    }
+    putchar('a' + file(square));
+    putchar('8' - rank(square));
+}
+
+void print_meta(const Position *position) {
+    putchar((position->side == WHITE) ? 'w' : 'b');
+    putchar(' ');
+    if (position->castling & CASTLE_WK) putchar('K');
+    if (position->castling & CASTLE_WQ) putchar('Q');
+    if (position->castling & CASTLE_BK) putchar('k');
+    if (position->castling & CASTLE_BQ) putchar('q');
+    if (position->castling == 0) putchar('-');
+    putchar(' ');
+    print_square(position->en_passant);
+    putchar(' ');
+    printf("%u", position->half_moves);
+    putchar(' ');
+    printf("%u", position->full_moves);
+}
+
 void print_board(const Position *position) {
     for (int rank = RANK_8; rank <= RANK_1; rank++) {
         printf("%c   ", '8' - rank);
@@ -182,20 +209,25 @@ void print_board(const Position *position) {
             Square square = rank * 8 + file;
             printf("%c ", ascii[position->squares[square]]);
         }
+        if (rank == RANK_1) {
+            printf("  ");
+            print_meta(position);
+        }
         putchar('\n');
     }
     printf("\n    A B C D E F G H\n");
 }
 
+void print_moves(const Position *position, Square source) {
+    MoveList movelist;
+    generate_pseudolegal(position, &movelist);
 
+    Bitboard moves = BOARD_EMPTY;
 
-// Position position = {
-//     .pieces     = ,
-//     .colors     = ,
-//     .squares    = ,
-//     .side       = ,
-//     .castling   = ,
-//     .en_passant = ,
-//     .half_moves = ,
-//     .full_moves = ,
-// };
+    for (uint16_t i = 0; i < movelist.count; i++) {
+        if (move_source(movelist.moves[i]) == source)
+            moves = bit_set(moves, move_target(movelist.moves[i]));
+    }
+
+    print_bitboard(moves);
+}

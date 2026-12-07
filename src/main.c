@@ -62,27 +62,20 @@
 // 4. Legal move generation.
 // 5. Perft testing and benchmarking.
 
+static const char fen_start[] = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";  // 57 long
+// static const char fen_w_enp[] = "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 1";
+// static const char fen_b_enp[] = "rnbqkbnr/ppp1pppp/8/8/3pP3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1";
+static const char fen_castle[] = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1";
+
 int main() {
-    // init_jumping();
-    // init_sliding();
-    
-    
+    init_jumping();
+    init_sliding();
 
-    // for (uint8_t file = FILE_A; file <= FILE_H; file++) {
-    //     for (uint8_t rank = RANK_8; rank <= RANK_1; rank++) {
-    //         Square square = square_at(file, rank);
-    //         printf("%i ", bit_cnt(generate_mask_rook(square)));
-    //         // printf("%i ", bit_cnt(generate_mask_bishop(square)));
-    //     }
-    //     printf("\n");
-    // }
-
-    // static const char fen_start[] = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";  // 57 long
-    // static const char fen_w_enp[] = "rnbqkbnr/ppp1pppp/8/3pP3/8/8/PPPP1PPP/RNBQKBNR w KQkq d6 0 1";
-    // static const char fen_b_enp[] = "rnbqkbnr/ppp1pppp/8/8/3pP3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1";
-    // static const char fen_castle[] = "r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1";
-    // Position position = parse_fen(fen_castle);
-    // print_board(&position);
+    Position position = parse_fen(fen_castle);
+    position_move(&position, move_encode(E1, E2, MOVE_ORDINARY, NO_PROMOTION));
+    position_move(&position, move_encode(E8, E7, MOVE_ORDINARY, NO_PROMOTION));
+    print_board(&position);
+    print_moves(&position, E2);
     
     // Move move;
 
@@ -130,3 +123,11 @@ int main() {
 //     0b0000000000000000000000000000000000000000000000001111111111111111ULL,  // B
 // };
 
+// for (uint8_t file = FILE_A; file <= FILE_H; file++) {
+//     for (uint8_t rank = RANK_8; rank <= RANK_1; rank++) {
+//         Square square = square_at(file, rank);
+//         printf("%i ", bit_cnt(generate_mask_rook(square)));
+//         // printf("%i ", bit_cnt(generate_mask_bishop(square)));
+//     }
+//     printf("\n");
+// }

@@ -169,7 +169,7 @@ void position_move(Position *position, Move move) {
 
         case MOVE_CASTLING:
             assert(piece_source == KING);
-            assert(source == ((color_source == BLACK) ? E8 : E1));
+            assert(source == ((color_source == WHITE) ? E1 : E8));
             assert(abs(target - source) == 2);
             position_castling(position, source, target, code_source, color_source);
             break;
@@ -178,14 +178,14 @@ void position_move(Position *position, Move move) {
             assert(target == position->en_passant);
             assert(piece_source == PAWN);
             assert(piece_target == NO_PIECE);
-            assert(rank(target) == ((color_source == BLACK) ? RANK_3 : RANK_6));
+            assert(rank(target) == ((color_source == WHITE) ? RANK_6 : RANK_3));
             position_enpassant(position, source, target, code_source, color_source);
             break;
 
         case MOVE_PROMOTION:
             assert(piece_source == PAWN);
-            assert(rank(source) == ((color_source == BLACK) ? RANK_2 : RANK_7));
-            assert(rank(target) == ((color_source == BLACK) ? RANK_1 : RANK_8));
+            assert(rank(source) == ((color_source == WHITE) ? RANK_7 : RANK_2));
+            assert(rank(target) == ((color_source == WHITE) ? RANK_8 : RANK_1));
             position_promotion(position, source, target, color_source, piece_target, promotion);
             break;
 
