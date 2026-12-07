@@ -21,27 +21,67 @@ static void generate_moves_knight(const Position *position, MoveList *movelist) 
 
     while (knights) {
         Square source = lsb_pop(&knights);
-        Bitboard attack = attack_knight(source) & ~ally;
+        Bitboard targets = attack_knight(source) & ~ally;
 
-        while (attack) {
-            Square target = lsb_pop(&attack);
+        while (targets) {
+            Square target = lsb_pop(&targets);
             movelist_add(movelist, move_encode(source, target, MOVE_ORDINARY, NO_PROMOTION));
         }
     }
 }
 
+static const uint8_t castle_flag_king[2] = {
+    [WHITE] = CASTLE_WK,
+    [BLACK] = CASTLE_BK
+};
+
+static const uint8_t castle_flag_queen[2] = {
+    [WHITE] = CASTLE_WQ,
+    [BLACK] = CASTLE_BQ
+};
+
+static const Bitboard castle_path_king[2] = {
+    [WHITE] = 0b01100000ULL << 56,
+    [BLACK] = 0b01100000ULL,
+};
+
+static const Bitboard castle_path_queen[2] = {
+    [WHITE] = 0b00001110ULL << 56,
+    [BLACK] = 0b00001110ULL,
+};
+
 static void generate_moves_king(const Position *position, MoveList *movelist) {
-    Bitboard ally = position->colors[position->side];
-    Bitboard king = position->pieces[KING] & ally;
+    uint8_t side = position->side;
+    Bitboard ally  = position->colors[side];
+    Bitboard king  = position->pieces[KING] & ally;
     assert(bit_cnt(king) == 1);
 
-    // add castling moves as well
-
     Square source = lsb_idx(king);
-    Bitboard attack = attack_king(source) & ~ally;
+    
+    if (source == ((side == WHITE) ? E1 : E8)) {
+        Bitboard occupied = ally | position->colors[side ^ 0b1];
+        Bitboard rooks = position->pieces[ROOK] & ally;
 
-    while (attack) {
-        Square target = lsb_pop(&attack);
+        Bit kflag = position->castling & castle_flag_king[side];
+        Bit qflag = position->castling & castle_flag_queen[side];
+
+        Bit krook = bit_get(rooks, source + 3);
+        Bit qrook = bit_get(rooks, source - 4);
+
+        Bit kpath = !(occupied & castle_path_king[side] );
+        Bit qpath = !(occupied & castle_path_queen[side]);
+        
+        if (kflag & krook & kpath)
+            movelist_add(movelist, move_encode(source, source + 2, MOVE_CASTLING, NO_PROMOTION));
+            
+        if (qflag & qrook & qpath)
+            movelist_add(movelist, move_encode(source, source - 2, MOVE_CASTLING, NO_PROMOTION));
+    }
+    
+    Bitboard targets = attack_king(source) & ~ally;
+
+    while (targets) {
+        Square target = lsb_pop(&targets);
         movelist_add(movelist, move_encode(source, target, MOVE_ORDINARY, NO_PROMOTION));
     }
 }
@@ -71,9 +111,9 @@ static void generate_moves_pawn(const Position *position, MoveList *movelist) {
             ? (forward1 >> 8) & empty & -(Bitboard)(rank(source) == rank_start)
             : (forward1 << 8) & empty & -(Bitboard)(rank(source) == rank_start);
 
-        Bitboard attack = attack_pawn(source, side) & (enemy | en_passant);
+        Bitboard attacks = attack_pawn(source, side) & (enemy | en_passant);
 
-        Bitboard targets = forward1 | forward2 | attack;
+        Bitboard targets = forward1 | forward2 | attacks;
 
         while (targets) {
             Square target = lsb_pop(&targets);

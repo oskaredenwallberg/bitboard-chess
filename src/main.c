@@ -73,10 +73,10 @@ int main() {
 
     Position position = parse_fen(fen_castle);
     print_board(&position);
-    position_move(&position, move_encode(E1, E2, MOVE_ORDINARY, NO_PROMOTION));
-    position_move(&position, move_encode(E8, E7, MOVE_ORDINARY, NO_PROMOTION));
-    print_board(&position);
-    print_moves(&position, E2);
+    // position_move(&position, move_encode(E1, E2, MOVE_ORDINARY, NO_PROMOTION));
+    // position_move(&position, move_encode(E8, E7, MOVE_ORDINARY, NO_PROMOTION));
+    // print_board(&position);
+    print_moves(&position, E1);
     
     // Move move;
 
